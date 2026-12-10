@@ -1,0 +1,8 @@
+{
+  "name": "سِجلّ الغوطة الشرقية",
+  "description": "منصة إنسانية وتاريخية لتوثيق سِيَر شهداء مدينة عربين ومدن وبلدات الغوطة الشرقية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

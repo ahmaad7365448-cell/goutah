@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+    --font-display: "Amiri", "Cairo", Georgia, serif;
+    --bg-canvas: #0A0A0C;
+    --bg-surface: #131316;
+    --bg-secondary: #1C1C21;
+    --accent-bronze: #C5A47E;
+    --text-ivory: #F4F4F6;
+    --text-silver: #A1A1AA;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0A0A0C;
+    color: #F4F4F6;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
