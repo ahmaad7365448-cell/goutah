@@ -12,7 +12,7 @@ import type {
   StoryRecord,
   Tribute,
   UserRole,
-} from '../src/types';
+} from '../src/types.js';
 
 const supabaseUrl = (
   process.env.SUPABASE_URL ||

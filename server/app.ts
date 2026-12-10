@@ -39,7 +39,7 @@ import {
   verifyPassword,
   type StoredStory,
   type StoredVideo,
-} from './store';
+} from './store.js';
 
 const SESSION_SECRET =
   process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16
