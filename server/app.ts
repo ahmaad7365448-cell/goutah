@@ -6,7 +6,7 @@ import type {
   StoryRecord,
   UserRole,
   VideoRecord,
-} from '../src/types';
+} from './store.js';
 import {
   PUBLISHER_RELATIONS,
   addTribute,
