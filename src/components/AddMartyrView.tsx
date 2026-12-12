@@ -44,7 +44,6 @@ export function AddMartyrView({
   onOpenAuth,
   onSelectExistingMartyr,
   onGoMyPosts,
-  onGoReview,
   onPublished,
 }: AddMartyrViewProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -96,7 +95,7 @@ export function AddMartyrView({
       }));
   }, [existingMartyrs, cityId, fullName]);
 
-  // Also check server-side across pending/approved records when typing
+  // Also check server-side across records when typing
   useEffect(() => {
     const tokens = normalizeArabicText(fullName).split(' ').filter((t) => t.length >= 2);
     if (tokens.length < 2) {
@@ -236,8 +235,13 @@ export function AddMartyrView({
         return;
       }
 
-      setSubmittedRecord(data.martyr);
-      onPublished({ martyr: data.martyr, cities: data.cities });
+      const publishedMartyr: MartyrRecord = {
+        ...data.martyr,
+        status: 'approved',
+      };
+
+      setSubmittedRecord(publishedMartyr);
+      onPublished({ martyr: publishedMartyr, cities: data.cities });
     } catch {
       setSubmitError('حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة لاحقاً.');
     } finally {
@@ -297,29 +301,27 @@ export function AddMartyrView({
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <h1 className="font-editorial text-3xl font-bold text-[#F4F4F6]">
-            تم إرسال سيرة الشهيد «{submittedRecord.fullName}» للمراجعة
+            تم نشر سيرة الشهيد «{submittedRecord.fullName}» بنجاح
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-xl mx-auto">
-            أُضيفت السيرة إلى قائمة «منشوراتي» بحالة قيد المراجعة، وبمجرد اعتمادها في «لوحة
-            المراجعة» ستظهر مباشرةً في قسم {submittedRecord.cityName} مع شارة التوثيق.
+            أُضيفت السيرة ونُشرت مباشرةً للجميع في قسم {submittedRecord.cityName} والسجل العام،
+            ويمكنك تعديلها في أي وقت من قائمة «منشوراتي».
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={onGoMyPosts}
+              onClick={() => onSelectExistingMartyr(submittedRecord.id)}
               className="px-6 py-3 rounded-lg bg-[#F4F4F6] hover:bg-[#E4E4E8] text-[#0A0A0C] font-semibold text-sm transition-colors"
+            >
+              معاينة السيرة المنشورة
+            </button>
+            <button
+              type="button"
+              onClick={onGoMyPosts}
+              className="px-6 py-3 rounded-lg bg-[#1C1C21] border border-white/10 hover:border-[#C5A47E]/60 text-[#F4F4F6] font-semibold text-sm transition-colors"
             >
               عرض في منشوراتي
             </button>
-            {user.role === 'admin' && (
-              <button
-                type="button"
-                onClick={onGoReview}
-                className="px-6 py-3 rounded-lg bg-[#1C1C21] border border-white/10 hover:border-[#C5A47E]/60 text-[#F4F4F6] font-semibold text-sm transition-colors"
-              >
-                فتح لوحة المراجعة والاعتماد
-              </button>
-            )}
             <button
               type="button"
               onClick={() => {
@@ -363,7 +365,7 @@ export function AddMartyrView({
           إضافة سيرة شهيد جديد
         </h1>
         <p className="mt-2 text-sm text-[#A1A1AA]">
-          تُحفظ السيرة في قسم «منشوراتي» وتُعرض في قسم المدينة فور اعتمادها من لوحة المراجعة.
+          تُحفظ السيرة وتُنشر مباشرةً في قسم المدينة والسجل العام للجميع.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -616,7 +618,7 @@ export function AddMartyrView({
                 disabled={submitting}
                 className="px-8 py-3 rounded-lg bg-[#F4F4F6] hover:bg-[#E4E4E8] text-[#0A0A0C] font-bold text-sm transition-colors disabled:opacity-60"
               >
-                {submitting ? 'جاري الإرسال والتوثيق...' : 'إرسال السيرة للتوثيق'}
+                {submitting ? 'جاري النشر والتوثيق...' : 'نشر السيرة في السجل'}
               </button>
               <button
                 type="button"

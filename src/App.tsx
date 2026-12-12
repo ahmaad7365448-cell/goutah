@@ -446,6 +446,8 @@ export default function App() {
             onOpenCities={() => navigate({ view: 'cities' })}
             onOpenLatest={() => navigate({ view: 'latest' })}
             onOpenAdd={() => handleOpenAdd('arbin')}
+            onOpenStories={() => navigate({ view: 'stories' })}
+            onOpenVideos={() => navigate({ view: 'videos' })}
           />
         ) : nav.view === 'stories' ? (
           <StoriesView

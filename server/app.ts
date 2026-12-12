@@ -797,7 +797,7 @@ export function createApp() {
         publisherRelation,
         createdById: req.authUser!.id,
         createdByName: req.authUser!.name,
-        autoApprove: req.authUser!.role === 'admin',
+        autoApprove: true,
       });
 
       const [cities, stats] = await Promise.all([getCitiesWithCounts(), getArchiveStats()]);

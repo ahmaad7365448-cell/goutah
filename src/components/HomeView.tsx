@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowLeft, Search, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Search, Video, X } from 'lucide-react';
 import type { ArchiveStats, CityInfo, MartyrRecord } from '../types';
 import { MartyrCard } from './MartyrCard';
 
@@ -12,6 +12,8 @@ interface HomeViewProps {
   onOpenCities: () => void;
   onOpenLatest: () => void;
   onOpenAdd: () => void;
+  onOpenStories: () => void;
+  onOpenVideos: () => void;
 }
 
 const HERO_IMAGE = '/src/assets/images/hero_ghouta_orchards_1796661097245.jpg';
@@ -25,6 +27,8 @@ export function HomeView({
   onOpenCities,
   onOpenLatest,
   onOpenAdd,
+  onOpenStories,
+  onOpenVideos,
 }: HomeViewProps) {
   const [quickQuery, setQuickQuery] = useState('');
   const [activeQuery, setActiveQuery] = useState('');
@@ -127,8 +131,31 @@ export function HomeView({
               </div>
             </form>
 
-            {/* Direct Navigation Buttons for Latest Biographies & Ghouta Cities */}
+            {/* Direct Navigation Buttons */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onOpenAdd}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F4F4F6] hover:bg-[#E4E4E8] text-[#0A0A0C] text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>إضافة سيرة شهيد</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenStories}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1C1C21]/90 backdrop-blur-md border border-white/10 hover:border-[#C5A47E]/60 text-[#F4F4F6] text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <BookOpen className="w-4 h-4 text-[#C5A47E]" />
+                <span>قصص وشهادات</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenVideos}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1C1C21]/90 backdrop-blur-md border border-white/10 hover:border-[#C5A47E]/60 text-[#F4F4F6] text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <Video className="w-4 h-4 text-[#C5A47E]" />
+                <span>فيديوهات وثائقية</span>
+              </button>
               <button
                 type="button"
                 onClick={onOpenLatest}
@@ -144,13 +171,6 @@ export function HomeView({
               >
                 <span>مدن وبلدات الغوطة ({stats.totalCities})</span>
                 <ArrowLeft className="w-4 h-4 text-[#A1A1AA]" />
-              </button>
-              <button
-                type="button"
-                onClick={onOpenAdd}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F4F4F6] hover:bg-[#E4E4E8] text-[#0A0A0C] text-sm font-semibold transition-colors whitespace-nowrap"
-              >
-                <span>إضافة سيرة شهيد</span>
               </button>
             </div>
           </div>
